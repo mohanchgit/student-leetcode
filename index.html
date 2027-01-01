@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student LeetCode Registration</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 20px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+header h2 { margin: 0 0 10px; }
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #0001;
+}
+
+h3 { color: #172554; }
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input[readonly] {
+    background: #f1f5f9;
+    color: #166534;
+    font-weight: bold;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 600px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #172554;
+    color: white;
+}
+
+tr:nth-child(even) { background: #f8fafc; }
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    body { padding: 10px; }
+    .card { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h2>Student LeetCode Registration</h2>
+    <p>Submit your current LeetCode ID</p>
+</header>
+
+<!-- STUDENT REGISTRATION -->
+
+<div class="card">
+
+<h3>Student Registration Form</h3>
+
+<form id="studentForm">
+
+<label>Roll Number</label>
+<input
+    type="text"
+    id="roll"
+    placeholder="Enter your 10-digit Roll Number"
+    maxlength="10"
+    inputmode="numeric"
+    required
+>
+
+<label>Student Name</label>
+<input
+    type="text"
+    id="name"
+    placeholder="Automatically displayed"
+    readonly
+    required
+>
+
+<label>Student Category</label>
+<select id="category" required>
+    <option value="">Select Category</option>
+    <option value="Hosteller">Hosteller</option>
+    <option value="Day Scholar">Day Scholar</option>
+</select>
+
+<label>Current LeetCode ID</label>
+<input
+    type="text"
+    id="leetcode"
+    placeholder="Enter your LeetCode username"
+    required
+>
+
+<button type="submit" id="submitBtn">
+    Submit Details
+</button>
+
+<p id="status" class="status"></p>
+
+</form>
+</div>
+
+<!-- STUDENT RECORDS -->
+
+<div class="card">
+
+<h3>Submitted Student Details</h3>
+
+<p>Students can view the submitted details below.</p>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+    <th>S.No</th>
+    <th>Roll Number</th>
+    <th>Student Name</th>
+    <th>Category</th>
+    <th>LeetCode ID</th>
+</tr>
+</thead>
+
+<tbody id="studentTable">
+<tr>
+<td colspan="5">Loading records...</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+<footer>
+    Student LeetCode Registration Portal
+</footer>
+
+</div>
+
+<script>
+
+// ======================================
+// GOOGLE APPS SCRIPT WEB APP URL
+// ======================================
+
+const API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+
+// ======================================
+// STUDENT ROLL NUMBER DATABASE
+// ======================================
+
+const studentDatabase = {
+
+"2500032258": "KANAMATAREDDY PURNA PRANITHA",
+"2500032259": "THULLURU ASWITH",
+"2500032262": "DESIREDDY ANIL KUMAR REDDY",
+"2500032264": "PRATEEK LOHIYA",
+"2500032273": "MOHAMMAD SALEEM",
+"2500032285": "TATA KUSUMA LAKSHMI SOWJANYA",
+"2500032286": "SHAIK NASREEN",
+"2500032292": "SANNAPANENI JASWANTH NAIDU",
+"2500032304": "THIMMIREDDYGARI THEJANANDHA REDDY",
+"2500032309": "GANTA VIKAS",
+"2500032333": "PALLA SHARAN TEJA",
+"2500032342": "AKRITI MISHRA",
+"2500032347": "SAREDDY YAMINI",
+"2500032348": "SHAIK MOHAMMAD HUMERA BANU",
+"2500032359": "GANTA RAKSHIT",
+"2500032360": "MALLINA SRI HARINI",
+"2500032368": "DANDE MANOGNA",
+"2500032383": "GOLLA SRIJA",
+"2500032388": "VELLANKI LAVANYA",
+"2500032389": "BHUPATHIRAJU MURALI V VENKATASAIJAGANVARMA"
+
+};
+
+
+// ======================================
+// AUTOMATIC STUDENT NAME DISPLAY
+// ======================================
+
+const rollInput = document.getElementById("roll");
+const nameInput = document.getElementById("name");
+const statusText = document.getElementById("status");
+
+rollInput.addEventListener("input", function() {
+
+    const rollNumber = this.value.trim();
+
+    if (studentDatabase[rollNumber]) {
+
+        nameInput.value = studentDatabase[rollNumber];
+
+        statusText.textContent =
+            "Student verified successfully.";
+
+        statusText.style.color = "green";
+
+    } else {
+
+        nameInput.value = "";
+
+        statusText.textContent =
+            rollNumber.length === 10
+            ? "Invalid Roll Number. Please check."
+            : "";
+
+        statusText.style.color = "red";
+    }
+
+});
+
+
+// ======================================
+// LOAD STUDENT RECORDS FROM GOOGLE SHEET
+// ======================================
+
+async function loadStudents() {
+
+    const table = document.getElementById("studentTable");
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Unable to load records");
+        }
+
+        const students = await response.json();
+
+        table.innerHTML = "";
+
+        if (!students.length) {
+
+            table.innerHTML =
+                '<tr><td colspan="5">No submissions yet.</td></tr>';
+
+            return;
+        }
+
+        students.forEach((student, index) => {
+
+            const tr = document.createElement("tr");
+
+            const values = [
+                index + 1,
+                student.roll,
+                student.name,
+                student.category,
+                student.leetcode
+            ];
+
+            values.forEach(value => {
+
+                const td = document.createElement("td");
+
+                td.textContent = value;
+
+                tr.appendChild(td);
+
+            });
+
+            table.appendChild(tr);
+
+        });
+
+    } catch (error) {
+
+        table.innerHTML =
+            '<tr><td colspan="5">Unable to load records. Please refresh.</td></tr>';
+
+    }
+
+}
+
+
+// ======================================
+// SUBMIT STUDENT DETAILS
+// ======================================
+
+document.getElementById("studentForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const roll = rollInput.value.trim();
+
+    if (!studentDatabase[roll]) {
+
+        statusText.textContent = "Invalid Roll Number.";
+
+        statusText.style.color = "red";
+
+        return;
+    }
+
+    const student = {
+
+        roll: roll,
+
+        name: studentDatabase[roll],
+
+        category: document.getElementById("category").value,
+
+        leetcode: document.getElementById("leetcode").value.trim()
+
+    };
+
+    if (!student.category || !student.leetcode) {
+
+        statusText.textContent = "Please complete all fields.";
+
+        return;
+    }
+
+    const submitBtn = document.getElementById("submitBtn");
+
+    submitBtn.disabled = true;
+
+    statusText.textContent = "Submitting details...";
+
+    statusText.style.color = "blue";
+
+    try {
+
+        await fetch(API_URL, {
+
+            method: "POST",
+
+            mode: "no-cors",
+
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+
+            body: JSON.stringify(student)
+
+        });
+
+        this.reset();
+
+        statusText.textContent =
+            "Submission sent. Checking the records...";
+
+        setTimeout(async () => {
+
+            await loadStudents();
+
+            statusText.textContent =
+                "Please check the submitted records below.";
+
+            statusText.style.color = "green";
+
+            submitBtn.disabled = false;
+
+        }, 2500);
+
+    } catch (error) {
+
+        statusText.textContent =
+            "Submission failed. Please try again.";
+
+        statusText.style.color = "red";
+
+        submitBtn.disabled = false;
+
+    }
+
+});
+
+
+// ======================================
+// INITIALIZE PAGE
+// ======================================
+
+loadStudents();
+
+// Refresh records periodically
+setInterval(loadStudents, 30000);
+
+</script>
+
+</body>
+</html>
