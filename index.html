@@ -1,228 +1,546 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student LeetCode IDs</title>
+<title>Student LeetCode Registration</title>
+
 <style>
-  :root { --ink:#1d2733; --soft:#5b6876; --line:#d5dce3; --accent:#0b6b5d; --bg:#f3f6f7; --bad:#b3261e; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width:1080px; margin:0 auto; padding:32px 16px 48px; }
-  h1 { font-size:1.75rem; margin:0 0 4px; }
-  h2 { font-size:1.15rem; margin:0; }
-  .intro { color:var(--soft); margin:0 0 24px; }
-  .layout { display:grid; gap:24px; align-items:start; }
-  @media (min-width:860px) { .layout { grid-template-columns:330px minmax(0,1fr); } }
-  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; min-width:0; }
-  form { display:grid; gap:16px; margin-top:16px; }
-  label, legend { font-weight:600; font-size:.93rem; padding:0; }
-  input[type=text], input[type=search] { width:100%; margin-top:4px; padding:10px 12px; font:inherit; color:inherit; background:#fff; border:1px solid #8794a1; border-radius:6px; }
-  fieldset { border:0; margin:0; padding:0; min-width:0; }
-  .choices { display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:6px; }
-  .choices label { font-weight:400; font-size:1rem; display:flex; gap:8px; align-items:center; min-height:32px; }
-  input[type=radio] { width:18px; height:18px; margin:0; accent-color:var(--accent); }
-  .hint { color:var(--soft); font-size:.85rem; margin:4px 0 0; }
-  button { font:inherit; font-weight:600; border-radius:6px; padding:10px 16px; cursor:pointer; border:1px solid var(--accent); }
-  #submit { background:var(--accent); color:#fff; }
-  #download { background:#fff; color:var(--accent); }
-  button:disabled { opacity:.55; cursor:default; }
-  :focus-visible { outline:3px solid #7cc4b8; outline-offset:2px; }
-  #message { margin:0; } #message:empty { display:none; }
-  .ok { color:var(--accent); } .bad { color:var(--bad); }
-  .top { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:12px; }
-  .scroll { overflow-x:auto; margin-top:12px; }
-  table { width:100%; border-collapse:collapse; font-size:.95rem; }
-  th, td { text-align:left; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); }
-  th { color:var(--soft); font-size:.85rem; white-space:nowrap; }
-  td { overflow-wrap:anywhere; min-width:90px; }
-  a { color:var(--accent); }
-  @media (max-width:520px) {
-    thead { display:none; }
-    table, tbody { display:block; }
-    tr { display:grid; grid-template-columns:1fr 1fr; gap:2px 12px; padding:10px 0; border-bottom:1px solid var(--line); }
-    td { border:0; padding:0; min-width:0; }
-    td:first-child { font-weight:600; }
-  }
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header {
+  background: #172554;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #0001;
+}
+
+h3 { color: #172554; }
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+input[readonly] {
+  background: #f1f5f9;
+  color: #166534;
+  font-weight: bold;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .6; }
+
+.status {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  min-width: 650px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 11px;
+  text-align: left;
+}
+
+th {
+  background: #172554;
+  color: white;
+}
+
+tr:nth-child(even) { background: #f8fafc; }
+
+.count {
+  background: #dbeafe;
+  padding: 8px 12px;
+  border-radius: 5px;
+  color: #1e40af;
+  font-weight: bold;
+  display: inline-block;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #64748b;
+}
+
+@media(max-width:600px) {
+  body { padding: 10px; }
+  .card { padding: 15px; }
+}
 </style>
 </head>
+
 <body>
-<main>
-  <h1>Student LeetCode IDs</h1>
-  <p class="intro">Fill in the form once. Entries cannot be changed after you submit.</p>
-  <div class="layout">
-    <section>
-      <h2>Your details</h2>
-      <form id="form">
-        <div>
-          <label for="roll">Roll Number</label>
-          <input type="text" id="roll" name="roll" required maxlength="30" autocomplete="off" inputmode="numeric" aria-describedby="roll-hint">
-          <p class="hint" id="roll-hint" role="status">Your name fills in from your roll number.</p>
-        </div>
-        <label>Student Name
-          <input type="text" id="name" name="name" required maxlength="80" autocomplete="off">
-        </label>
-        <fieldset>
-          <legend>Student Category</legend>
-          <div class="choices">
-            <label><input type="radio" name="category" value="Hosteller" required> Hosteller</label>
-            <label><input type="radio" name="category" value="Day Scholar"> Day Scholar</label>
-          </div>
-        </fieldset>
-        <div>
-          <label for="leetcode">Current LeetCode ID</label>
-          <input type="text" id="leetcode" name="leetcode" required maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="lc-hint">
-          <p class="hint" id="lc-hint">Your username, or paste your profile link.</p>
-        </div>
-        <button id="submit">Submit</button>
-        <p id="message" role="status"></p>
-      </form>
-    </section>
-    <section>
-      <div class="top">
-        <h2>Submitted students <span id="count"></span></h2>
-        <button id="download" type="button" disabled>Download CSV</button>
-      </div>
-      <input type="search" id="search" placeholder="Search name, roll number or LeetCode ID" aria-label="Search submitted students">
-      <div class="scroll">
-        <table>
-          <thead><tr><th>Student Name</th><th>Roll Number</th><th>Category</th><th>LeetCode ID</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-      <p class="hint" id="list-note">Loading…</p>
-    </section>
-  </div>
-</main>
+
+<div class="container">
+
+<header>
+  <h2>Student LeetCode Registration</h2>
+  <p>Submit your current LeetCode ID</p>
+</header>
+
+<div class="card">
+
+<h3>Student Registration Form</h3>
+
+<form id="studentForm">
+
+<label>Roll Number</label>
+<input id="roll" maxlength="10"
+       inputmode="numeric"
+       placeholder="Enter your Roll Number"
+       required>
+
+<label>Student Name</label>
+<input id="name" readonly
+       placeholder="Automatically displayed">
+
+<label>Student Category</label>
+<select id="category" required>
+  <option value="">Select Category</option>
+  <option value="Hosteller">Hosteller</option>
+  <option value="Day Scholar">Day Scholar</option>
+</select>
+
+<label>Current LeetCode ID</label>
+<input id="leetcode" maxlength="100"
+       placeholder="Enter your LeetCode username"
+       required>
+
+<button type="submit" id="submitBtn">
+  Submit Details
+</button>
+
+<p id="status" class="status"></p>
+
+</form>
+</div>
+
+<div class="card">
+
+<h3>Submitted Student Details</h3>
+
+<p class="count">
+  Total Submissions: <span id="total">0</span>
+</p>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+  <th>S.No</th>
+  <th>Roll Number</th>
+  <th>Student Name</th>
+  <th>Category</th>
+  <th>LeetCode ID</th>
+</tr>
+</thead>
+
+<tbody id="studentTable">
+<tr>
+  <td colspan="5">Loading records...</td>
+</tr>
+</tbody>
+
+</table>
+</div>
+</div>
+
+<footer>
+Student LeetCode Registration Portal
+</footer>
+
+</div>
+
+<!-- Hidden form submission target -->
+<iframe name="hiddenFrame"
+        id="hiddenFrame"
+        style="display:none"></iframe>
+
 <script>
-// Paste your Google Apps Script web app URL between the quotes (README.md, step 2).
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwnfUjeYDuuoDj-EshNJt6nOOsqvmlMGlhZVoCAuiyEW4VW7XbXAt5Awkvu_N7P3IZh/exec';
-// The name is looked up once this many characters are typed.
-const ROLL_LENGTH = 10;
 
-const $ = id => document.getElementById(id);
-let students = [];
+// ========================================
+// GOOGLE APPS SCRIPT URL
+// ========================================
 
-async function call(options, query = '') {
-  // No custom headers: Apps Script does not answer the extra check browsers make for them.
-  const res = await fetch(SCRIPT_URL + query, options);
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return res.json();
+const API_URL =
+"PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+
+// ========================================
+// REGISTERED STUDENT DATABASE
+// ========================================
+
+const studentDatabase = {
+
+"2500032258": "KANAMATAREDDY PURNA PRANITHA",
+"2500032259": "THULLURU ASWITH",
+"2500032262": "DESIREDDY ANIL KUMAR REDDY",
+"2500032264": "PRATEEK LOHIYA",
+"2500032273": "MOHAMMAD SALEEM",
+"2500032285": "TATA KUSUMA LAKSHMI SOWJANYA",
+"2500032286": "SHAIK NASREEN",
+"2500032292": "SANNAPANENI JASWANTH NAIDU",
+"2500032304": "THIMMIREDDYGARI THEJANANDHA REDDY",
+"2500032309": "GANTA VIKAS",
+"2500032333": "PALLA SHARAN TEJA",
+"2500032342": "AKRITI MISHRA",
+"2500032347": "SAREDDY YAMINI",
+"2500032348": "SHAIK MOHAMMAD HUMERA BANU",
+"2500032359": "GANTA RAKSHIT",
+"2500032360": "MALLINA SRI HARINI",
+"2500032368": "DANDE MANOGNA",
+"2500032383": "GOLLA SRIJA",
+"2500032388": "VELLANKI LAVANYA",
+"2500032389": "BHUPATHIRAJU MURALI V VENKATASAIJAGANVARMA"
+
+};
+
+
+// ========================================
+// STATUS MESSAGE
+// ========================================
+
+function showStatus(message, color = "green") {
+  const status = document.getElementById("status");
+  status.textContent = message;
+  status.style.color = color;
 }
 
-function show() {
-  const q = $('search').value.trim().toLowerCase();
-  const found = students.filter(s => [s.name, s.roll, s.leetcode].some(v => v.toLowerCase().includes(q)));
-  $('rows').replaceChildren(...found.map(s => {
-    const tr = document.createElement('tr');
-    for (const v of [s.name, s.roll, s.category]) tr.insertCell().textContent = v;
-    const a = document.createElement('a');
-    a.href = 'https://leetcode.com/u/' + encodeURIComponent(s.leetcode) + '/';
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = s.leetcode;
-    tr.insertCell().append(a);
-    return tr;
-  }));
-  $('count').textContent = '(' + students.length + ')';
-  $('download').disabled = !students.length;
-  $('list-note').textContent = !students.length ? 'No one has submitted yet.' : !found.length ? 'No student matches your search.' : '';
+
+// ========================================
+// AUTOMATIC STUDENT NAME
+// ========================================
+
+document.getElementById("roll")
+.addEventListener("input", function() {
+
+  const roll = this.value.trim();
+
+  document.getElementById("name").value =
+    studentDatabase[roll] || "";
+
+  if (studentDatabase[roll]) {
+    showStatus("Student verified successfully.");
+  } else {
+    showStatus(
+      roll.length === 10
+        ? "Invalid Roll Number."
+        : "Enter your registered Roll Number.",
+      "red"
+    );
+  }
+
+});
+
+
+// ========================================
+// READ GOOGLE SHEET USING JSONP
+// ========================================
+
+let callbackNumber = 0;
+let currentRecords = [];
+
+function loadStudents() {
+
+  return new Promise((resolve, reject) => {
+
+    const callbackName =
+      "studentCallback_" + (++callbackNumber);
+
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("Google Sheet connection timeout"));
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = function(records) {
+
+      cleanup();
+
+      currentRecords = records || [];
+
+      displayStudents(currentRecords);
+
+      resolve(currentRecords);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error("Unable to load Google Sheet"));
+    };
+
+    script.src =
+      API_URL +
+      "?callback=" + callbackName +
+      "&_=" + Date.now();
+
+    document.body.appendChild(script);
+
+  });
+
 }
 
-function say(text, kind) {
-  $('message').textContent = text;
-  $('message').className = kind;
-}
 
-async function load() {
-  if (!SCRIPT_URL) {
-    $('list-note').textContent = 'Setup needed: add your Google Apps Script URL to index.html (see README.md).';
-    $('submit').disabled = true;
+// ========================================
+// DISPLAY ALL STUDENTS
+// ========================================
+
+function displayStudents(students) {
+
+  const table = document.getElementById("studentTable");
+
+  table.innerHTML = "";
+
+  document.getElementById("total").textContent =
+    students.length;
+
+  if (students.length === 0) {
+
+    table.innerHTML =
+      '<tr><td colspan="5">No submissions yet.</td></tr>';
+
     return;
   }
-  try {
-    const data = await call();
-    if (!data.ok) throw new Error(data.error);
-    students = data.students;
-    show();
-  } catch (err) {
-    console.error(err);
-    $('list-note').textContent = 'The list could not be loaded. Check your connection and refresh the page.';
-  }
+
+  students.forEach((student, index) => {
+
+    const tr = document.createElement("tr");
+
+    const values = [
+      index + 1,
+      student.roll,
+      student.name,
+      student.category,
+      student.leetcode
+    ];
+
+    values.forEach(value => {
+
+      const td = document.createElement("td");
+
+      td.textContent = value;
+
+      tr.appendChild(td);
+
+    });
+
+    table.appendChild(tr);
+
+  });
+
 }
 
-$('form').addEventListener('submit', async e => {
+
+// ========================================
+// SUBMIT TO GOOGLE SHEETS
+// ========================================
+
+document.getElementById("studentForm")
+.addEventListener("submit", async function(e) {
+
   e.preventDefault();
-  const entry = Object.fromEntries(new FormData(e.target));
-  // Accept a pasted profile link as well as a plain username.
-  entry.leetcode = entry.leetcode.trim()
-    .replace(/^(https?:\/\/)?(www\.)?leetcode\.com\/(u\/)?/i, '').replace(/[\/?#].*$/, '').replace(/^@/, '');
-  $('submit').disabled = true;
-  say('Submitting…', '');
+
+  const roll =
+    document.getElementById("roll").value.trim();
+
+  const name = studentDatabase[roll];
+
+  const category =
+    document.getElementById("category").value;
+
+  const leetcode =
+    document.getElementById("leetcode").value.trim();
+
+  if (!name) {
+    showStatus("Invalid Roll Number.", "red");
+    return;
+  }
+
+  if (!category || !leetcode) {
+    showStatus("Please complete all fields.", "red");
+    return;
+  }
+
+  // Check currently loaded records
+  if (currentRecords.some(s => s.roll === roll)) {
+    showStatus(
+      "This Roll Number has already submitted.",
+      "red"
+    );
+    return;
+  }
+
+  const button = document.getElementById("submitBtn");
+
+  button.disabled = true;
+
+  showStatus("Submitting your details...", "blue");
+
+  // Create hidden POST form
+  const postForm = document.createElement("form");
+
+  postForm.method = "POST";
+  postForm.action = API_URL;
+  postForm.target = "hiddenFrame";
+  postForm.style.display = "none";
+
+  const values = {
+    roll: roll,
+    category: category,
+    leetcode: leetcode
+  };
+
+  Object.entries(values).forEach(([key, value]) => {
+
+    const input = document.createElement("input");
+
+    input.type = "hidden";
+    input.name = key;
+    input.value = value;
+
+    postForm.appendChild(input);
+
+  });
+
+  document.body.appendChild(postForm);
+
   try {
-    const data = await call({ method: 'POST', body: JSON.stringify(entry) });
-    if (data.ok) {
-      students = data.students;
-      $('search').value = '';
-      show();
-      e.target.reset();
-      say('Submitted. Your entry is now in the list.', 'ok');
-    } else {
-      say(data.error, 'bad');
+
+    postForm.submit();
+
+    // Verify by checking whether the record
+    // becomes visible in Google Sheets.
+
+    let saved = false;
+
+    for (let attempt = 0; attempt < 8; attempt++) {
+
+      await new Promise(resolve =>
+        setTimeout(resolve, 2000)
+      );
+
+      const records = await loadStudents();
+
+      if (records.some(s => s.roll === roll)) {
+        saved = true;
+        break;
+      }
+
     }
-  } catch (err) {
-    console.error(err);
-    say('Could not confirm your entry. Refresh the page and check the list before trying again.', 'bad');
+
+    if (saved) {
+
+      showStatus(
+        "Your details have been submitted successfully!"
+      );
+
+      this.reset();
+
+    } else {
+
+      showStatus(
+        "Submission not confirmed. Refresh and check before retrying.",
+        "red"
+      );
+
+    }
+
+  } catch (error) {
+
+    showStatus(
+      "Unable to confirm submission. Please try again later.",
+      "red"
+    );
+
+  } finally {
+
+    postForm.remove();
+
+    button.disabled = false;
+
   }
-  $('submit').disabled = false;
+
 });
 
-const ROLL_HINT = $('roll-hint').textContent;
-let filledName = '';
 
-$('roll').addEventListener('input', async () => {
-  const roll = $('roll').value.trim();
-  // Take back a name filled in for a different roll number, but keep one the student typed.
-  if (filledName && $('name').value === filledName) $('name').value = '';
-  filledName = '';
-  $('roll-hint').textContent = ROLL_HINT;
-  if (roll.length !== ROLL_LENGTH) return;
-  $('roll-hint').textContent = 'Finding your name…';
-  let hint = 'Type your name below.';
-  let name = '';
-  try {
-    const data = await call(undefined, '?roll=' + encodeURIComponent(roll));
-    name = data.name || '';
-    if (name) hint = 'Name found.';
-    else if (data.error) hint = data.error;
-  } catch (err) {
-    console.error(err);
-  }
-  if ($('roll').value.trim() !== roll) return; // the roll number changed while we waited
-  if (name) $('name').value = filledName = name;
-  $('roll-hint').textContent = hint;
+// ========================================
+// INITIALIZE
+// ========================================
+
+loadStudents().catch(error => {
+
+  document.getElementById("studentTable").innerHTML =
+    '<tr><td colspan="5">Unable to connect to Google Sheets. Check deployment URL and access.</td></tr>';
+
 });
 
-$('form').addEventListener('reset', () => {
-  filledName = '';
-  $('roll-hint').textContent = ROLL_HINT;
-});
+// Refresh every 30 seconds
+setInterval(() => {
+  loadStudents().catch(console.error);
+}, 30000);
 
-$('search').addEventListener('input', show);
-
-$('download').addEventListener('click', () => {
-  const cell = v => '"' + (/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""') + '"';
-  const lines = [['Student Name', 'Roll Number', 'Student Category', 'LeetCode ID'],
-    ...students.map(s => [s.name, s.roll, s.category, s.leetcode])];
-  const csv = '\ufeff' + lines.map(r => r.map(cell).join(',')).join('\r\n') + '\r\n';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = 'student-leetcode-ids.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
-
-load();
 </script>
+
 </body>
 </html>
