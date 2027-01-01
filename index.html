@@ -54,11 +54,13 @@
     <section>
       <h2>Your details</h2>
       <form id="form">
+        <div>
+          <label for="roll">Roll Number</label>
+          <input type="text" id="roll" name="roll" required maxlength="30" autocomplete="off" inputmode="numeric" aria-describedby="roll-hint">
+          <p class="hint" id="roll-hint" role="status">Your name fills in from your roll number.</p>
+        </div>
         <label>Student Name
-          <input type="text" name="name" required maxlength="80" autocomplete="name">
-        </label>
-        <label>Roll Number
-          <input type="text" name="roll" required maxlength="30" autocomplete="off" autocapitalize="characters">
+          <input type="text" id="name" name="name" required maxlength="80" autocomplete="off">
         </label>
         <fieldset>
           <legend>Student Category</legend>
@@ -94,14 +96,16 @@
 </main>
 <script>
 // Paste your Google Apps Script web app URL between the quotes (README.md, step 2).
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw9C4EK3oeW-dMrHC79DgCViYcZ4iKoO28I-KhnATYymMsKcXjXqdNox_oUneGfBn1x-Q/exec';
+const SCRIPT_URL = '';
+// The name is looked up once this many characters are typed.
+const ROLL_LENGTH = 10;
 
 const $ = id => document.getElementById(id);
 let students = [];
 
-async function call(options) {
+async function call(options, query = '') {
   // No custom headers: Apps Script does not answer the extra check browsers make for them.
-  const res = await fetch(SCRIPT_URL, options);
+  const res = await fetch(SCRIPT_URL + query, options);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
@@ -171,6 +175,37 @@ $('form').addEventListener('submit', async e => {
     say('Could not confirm your entry. Refresh the page and check the list before trying again.', 'bad');
   }
   $('submit').disabled = false;
+});
+
+const ROLL_HINT = $('roll-hint').textContent;
+let filledName = '';
+
+$('roll').addEventListener('input', async () => {
+  const roll = $('roll').value.trim();
+  // Take back a name filled in for a different roll number, but keep one the student typed.
+  if (filledName && $('name').value === filledName) $('name').value = '';
+  filledName = '';
+  $('roll-hint').textContent = ROLL_HINT;
+  if (roll.length !== ROLL_LENGTH) return;
+  $('roll-hint').textContent = 'Finding your name…';
+  let hint = 'Type your name below.';
+  let name = '';
+  try {
+    const data = await call(undefined, '?roll=' + encodeURIComponent(roll));
+    name = data.name || '';
+    if (name) hint = 'Name found.';
+    else if (data.error) hint = data.error;
+  } catch (err) {
+    console.error(err);
+  }
+  if ($('roll').value.trim() !== roll) return; // the roll number changed while we waited
+  if (name) $('name').value = filledName = name;
+  $('roll-hint').textContent = hint;
+});
+
+$('form').addEventListener('reset', () => {
+  filledName = '';
+  $('roll-hint').textContent = ROLL_HINT;
 });
 
 $('search').addEventListener('input', show);
